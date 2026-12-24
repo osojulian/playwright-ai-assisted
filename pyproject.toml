@@ -1,0 +1,13 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets tests import the page objects: from pages.home_page import HomePage
+pythonpath = ["."]
+# Used by pytest-playwright, so page.goto("/") opens the Toolshop home page
+base_url = "https://practicesoftwaretesting.com"
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+# E: pycodestyle errors, F: Pyflakes, I: import sorting
+select = ["E", "F", "I"]
