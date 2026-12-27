@@ -24,6 +24,7 @@
 - Explain each change before making it.
 - Work step by step and wait for approval before moving on to the next step.
 - Do not add new dependencies without asking first.
+- Keep explanations short. Explain more only when I ask.
 
 ### Git
 
