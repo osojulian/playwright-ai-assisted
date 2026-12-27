@@ -20,3 +20,18 @@ def test_search_shows_only_matching_products(page: Page) -> None:
     expect(home_page.search_result_count).to_contain_text(
         re.compile(search_term, re.IGNORECASE)
     )
+
+
+def test_search_without_matches_shows_no_products(page: Page) -> None:
+    home_page = HomePage(page)
+    home_page.open()
+
+    with page.expect_response("**/products/search**") as response_info:
+        home_page.search("xyz123")
+
+    # If the API fails, the page also shows the "no products" message
+    assert response_info.value.ok
+    expect(home_page.search_results).to_be_visible()
+    expect(home_page.no_results_message).to_have_text("There are no products found.")
+    expect(home_page.no_results_message).to_be_visible()
+    expect(home_page.product_names).to_have_count(0)
