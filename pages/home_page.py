@@ -12,6 +12,9 @@ class HomePage:
         # The page sets this value only when the new results are shown
         self.search_results = page.locator('[data-test="search_completed"]')
         self.search_result_names = self.search_results.locator(self.product_names)
+        self.no_results_message = self.search_results.locator(
+            '[data-test="no-results"]'
+        )
         # Visible before the search finishes: wait for search_results first
         self.search_result_count = page.locator('[data-test="search-result-count"]')
 
